@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{% block title %}Planora - VelvetPortal{% endblock %}</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"/>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#a7898f",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#00531d",
+                        "surface-container": "#201f1f",
+                        "primary-fixed": "#ffd9e1",
+                        "on-secondary": "#5c152f",
+                        "on-primary-container": "#ffc0cf",
+                        "secondary-fixed-dim": "#ffb1c5",
+                        "surface-variant": "#353534",
+                        "primary-fixed-dim": "#ffb1c5",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed": "#9df7a3",
+                        "secondary-container": "#7b2e48",
+                        "outline-variant": "#584046",
+                        "on-tertiary": "#003911",
+                        "on-secondary-container": "#ff9bb6",
+                        "background": "#131313",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed": "#ffd9e1",
+                        "surface-container-high": "#2a2a2a",
+                        "error": "#ffb4ab",
+                        "on-primary": "#65002f",
+                        "on-secondary-fixed-variant": "#782c45",
+                        "inverse-primary": "#b41b5c",
+                        "on-tertiary-fixed": "#002107",
+                        "on-primary-fixed-variant": "#8f0045",
+                        "on-surface-variant": "#dfbec5",
+                        "on-tertiary-container": "#8ce593",
+                        "on-secondary-fixed": "#3f001a",
+                        "inverse-on-surface": "#313030",
+                        "tertiary": "#82da89",
+                        "primary-container": "#ad1457",
+                        "error-container": "#93000a",
+                        "surface-tint": "#ffb1c5",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#82da89",
+                        "on-primary-fixed": "#3f001a",
+                        "surface-bright": "#393939",
+                        "tertiary-container": "#006826",
+                        "on-surface": "#e5e2e1",
+                        "surface-dim": "#131313",
+                        "inverse-surface": "#e5e2e1",
+                        "primary": "#ffb1c5",
+                        "surface": "#131313",
+                        "secondary": "#ffb1c5",
+                        "on-background": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-[#131313]/70 backdrop-blur-xl shadow-[0_40px_40px_-15px_rgba(63,0,26,0.06)]">
+        <div class="flex justify-between items-center px-8 py-4 w-full max-w-full mx-auto">
+            <a href="{{ url_for('user.index') }}" class="text-xl font-extrabold text-[#FFB1C5] tracking-tighter hover:opacity-80 transition-opacity">VelvetPortal</a>
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-[#FFB1C5] border-b-2 border-[#AD1457] pb-1 font-medium text-sm tracking-tight transition-all duration-300" href="{{ url_for('user.index') }}">Home</a>
+                <a class="text-[#DFBEC5] hover:text-[#FFB1C5] hover:bg-white/5 font-medium text-sm tracking-tight transition-all duration-300 pb-1" href="#">Events</a>
+                <a class="text-[#DFBEC5] hover:text-[#FFB1C5] hover:bg-white/5 font-medium text-sm tracking-tight transition-all duration-300 pb-1" href="#">My Events</a>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="relative hidden lg:block">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+                    <input class="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-sm w-64 focus:ring-1 focus:ring-primary outline-none text-on-surface" placeholder="Search experiences..." type="text"/>
+                </div>
+                <a href="{{ url_for('auth.login') }}" class="text-[#DFBEC5] hover:text-[#FFB1C5] font-bold text-sm">Log In</a>
+                <a href="{{ url_for('auth.signup') }}" class="bg-primary text-on-primary px-4 py-2 rounded-full font-bold text-sm hover:bg-primary/90 transition-colors">Sign Up</a>
+                <div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30 hidden">
+                    <img alt="User Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsa6M70QnhFCS0V-a8IiCB5pCtIUkedkWcirneoSFrIrq4ZRXNna_5YBjmCHhYHB25jnKX5c9yb41V5KVz7fUkWMhraI36C24sVV_dUB4FNO1K-7Yxc2yWWOb83rPNEmOazIoN8PbUrefuoFbXgIQ7MxfwcENR2Xfd5RqGSZ44VO7HIbxYCH_lXr1P2nHZvpQwoUkGpnw5Hua7DvUakBw3536xbRUWV0MX1_CoQ958Eq62NeYi6uFwz_g4BkrAA3irp1uFdrSqg-k"/>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="pt-20">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/10 px-8 py-16">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-1">
+                <div class="text-xl font-extrabold text-[#FFB1C5] tracking-tighter mb-6">VelvetPortal</div>
+                <p class="text-on-surface-variant text-sm leading-relaxed mb-6">The world's premier gateway to exclusive lifestyle experiences and private social networks.</p>
+                <div class="flex gap-4">
+                    <div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface hover:text-primary transition-colors cursor-pointer"><span class="material-symbols-outlined text-sm">public</span></div>
+                    <div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface hover:text-primary transition-colors cursor-pointer"><span class="material-symbols-outlined text-sm">chat</span></div>
+                    <div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface hover:text-primary transition-colors cursor-pointer"><span class="material-symbols-outlined text-sm">share</span></div>
+                </div>
+            </div>
+            <div>
+                <h6 class="font-bold mb-6 text-sm">Experience</h6>
+                <ul class="space-y-4 text-sm text-on-surface-variant">
+                    <li><a class="hover:text-primary transition-colors" href="#">Private Events</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Elite Travel</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Culinary Tours</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="font-bold mb-6 text-sm">Membership</h6>
+                <ul class="space-y-4 text-sm text-on-surface-variant">
+                    <li><a class="hover:text-primary transition-colors" href="#">Tiers &amp; Benefits</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Concierge Services</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="font-bold mb-6 text-sm">Company</h6>
+                <ul class="space-y-4 text-sm text-on-surface-variant">
+                    <li><a class="hover:text-primary transition-colors" href="#">Our Story</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-[10px] text-on-surface-variant font-medium tracking-wider uppercase">© 2026 VELVETPORTAL LUXURY GROUP. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+</body>
+</html>

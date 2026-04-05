@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard - VelvetPortal{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative w-full h-[870px] px-8 py-12 flex flex-col justify-end">
+    <div class="absolute inset-0 z-0">
+        <img class="w-full h-full object-cover brightness-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2c7vn4GACNlG77rFBzW1chE7K3cYh9ZEZKgoHiDxo98eCkw4ZDVzh8jQbQPpfXnZEHAsUbbwD6-ppJ66XalaI7Y16Cv1RtPIp19Kwzzwgf5E7GFJEOVWT7i5cma4LmzFUmXdX-Q0gCSI0n28pMhNfIHMkVRtrpLsvIj_OBqf2oKoTCiDXs1Uw9LFdK3RqdclkA3OYocwfgZJWmfwKCLZtJV8v0xRSMiZHy-rgHvKuJHinZDKkP2j0-xBPFlEwo4ttEhYHVAsdYu0"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+    </div>
+    <div class="relative z-10 max-w-4xl">
+        <div class="mb-4">
+            <span class="bg-primary-container/20 text-primary px-3 py-1 rounded-full text-[0.6875rem] font-bold tracking-widest uppercase border border-primary/20">The Winter Collection</span>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-extrabold text-on-surface tracking-tighter leading-[1.1] mb-6">
+            Discover <br/> <span class="text-primary italic">Unforgettable</span> <br/> Experiences
+        </h1>
+        <p class="text-on-surface-variant text-lg max-w-xl mb-10 leading-relaxed">
+            Access an exclusive selection of private events, curated travels, and elite social gatherings designed for the discerning individual.
+        </p>
+        <div class="flex gap-4">
+            <button class="velvet-gradient px-8 py-4 rounded-xl text-on-surface font-bold text-sm tracking-tight active:scale-95 transition-transform">
+                Explore Collection
+            </button>
+            <button class="bg-surface-container-highest px-8 py-4 rounded-xl text-primary font-bold text-sm tracking-tight active:scale-95 transition-transform">
+                View Schedule
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Curated For You -->
+<section class="px-8 py-24 bg-surface-container-lowest">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+        <div>
+            <h2 class="text-3xl font-bold text-on-surface tracking-tight mb-2">Curated For You</h2>
+            <p class="text-on-surface-variant font-medium">Personalized selections based on your interests.</p>
+        </div>
+        <button class="text-primary font-bold text-sm flex items-center gap-2 group">
+            View All Selections <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 h-auto lg:h-[600px]">
+        <!-- Large Featured Card -->
+        <div class="md:col-span-8 group relative overflow-hidden rounded-xl">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAsAYGTXrzxGTiRxpEHJQ73qsZLillOQO3GlMe5iOb9CFtpSTRlKq21hCaIP2nxbp1WfE7vVR6mopM0EzPOGZNr5t0UQi10oyMzvAuLWqdujI7w-0GAjmM58AllcTY7SG2q5dTAUhHEEr43OjjiZd2lxq9Pn2lkLX84BM5D7y-mJjKNWW1mezp9Kw_WAcguzvhRMjSjfVFIrVXdiM7u9z49ZvmoVBj_JXNXF9GKrTUo40vCKepXFGEYguDc7LeAcAvhZ1U8vfiGiA"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#131313] via-[#131313]/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 p-8 w-full">
+                <div class="glass-panel p-8 rounded-xl border border-white/5">
+                    <span class="text-primary text-[0.6875rem] font-bold tracking-widest uppercase mb-2 block">Arts &amp; Culture</span>
+                    <h3 class="text-2xl font-bold text-on-surface mb-3">Midnight at the Grand Opera</h3>
+                    <p class="text-on-surface-variant mb-6 max-w-md">Private box access and backstage champagne reception with the lead performers.</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="flex -space-x-2">
+                                <div class="w-8 h-8 rounded-full border-2 border-surface-container-high bg-zinc-800 flex items-center justify-center text-[10px] font-bold">+12</div>
+                            </div>
+                            <span class="text-xs text-on-surface-variant">Attending</span>
+                        </div>
+                        <button class="text-primary hover:underline text-sm font-bold">Secure Invitation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Vertical Card Column -->
+        <div class="md:col-span-4 flex flex-col gap-8">
+            <div class="flex-1 group relative overflow-hidden rounded-xl bg-surface-container">
+                <img class="w-full h-full object-cover brightness-75 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhgjscN8FZAt0iCZL88FC9_ibT7Z06AR-ftToSC2801D9zfk1fjXV4bHlvN0poEY6MuXLStejZ9x7NKv7NnJT809lpXE3QidwY7pq9Ad0BMBqvWVU7_s2SiA1HKELbIDmvqK1nGuoXyOafLoEYMI3jzeJvwCiIp0ySTkBeY2_jWnFSVjO8iJCDkxbprWeTUB8HpYSR-WXgyKj6dSpMjFO0R95Mm19tniXDFLTbXhEVVhoGCEiBf63yWscH6w9YQbC--t9lnil3RiQ"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#131313]/80 to-transparent"></div>
+                <div class="absolute bottom-0 p-6">
+                    <span class="text-tertiary text-[0.6875rem] font-bold tracking-widest uppercase mb-1 block">Culinary</span>
+                    <h4 class="text-lg font-bold text-on-surface">Secret Coastal Tasting</h4>
+                    <p class="text-on-surface-variant text-sm mt-1">A 7-course journey by the shore.</p>
+                </div>
+            </div>
+            <div class="flex-1 group relative overflow-hidden rounded-xl bg-surface-container">
+                <img class="w-full h-full object-cover brightness-75 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_wN27KrnPatrnz-l4F6OM1cow8Gh2o-XW_2wPwztj1akyejfCybVA920JaatBNQcfhGsIClya16_LxcYGybzHZjgp0BNw4tnOJc2RNVSx9fj-aMz8aoi_YedY1pCG37-9MKKjwbWEnfxx-hdproH9qn-9lYvRixiumBdGvoo7My5BKk-zsgdCwiEmJf9XYquZcVF_D8fLRRJacTLobACA1VB9JfLkONsSW1RwVRtmXYO6_xmVEShHgqAmHClkQt4b2IW3q_2Fryo"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#131313]/80 to-transparent"></div>
+                <div class="absolute bottom-0 p-6">
+                    <span class="text-primary text-[0.6875rem] font-bold tracking-widest uppercase mb-1 block">Social</span>
+                    <h4 class="text-lg font-bold text-on-surface">Neo-Noir Afterhours</h4>
+                    <p class="text-on-surface-variant text-sm mt-1">Underground beats in the heart of the city.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

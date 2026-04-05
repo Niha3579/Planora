@@ -1,0 +1,115 @@
+{% extends "admin/admin_base.html" %}
+
+{% block title %}Dashboard Overview - Planora Admin{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-10">
+    <div>
+        <h2 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Overview</h2>
+        <p class="text-on-surface-variant max-w-md">Welcome back. Here’s a summary of recent performance.</p>
+    </div>
+    <div class="flex gap-3">
+        <button class="bg-surface-container-highest text-on-surface px-6 py-2.5 rounded-xl font-semibold hover:bg-surface-bright transition-all flex items-center gap-2">
+            <span class="material-symbols-outlined text-sm">download</span>
+            Export PDF
+        </button>
+        <button class="velvet-gradient text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg shadow-primary-container/20 flex items-center gap-2 transition-transform active:scale-95">
+            <span class="material-symbols-outlined text-sm">add</span>
+            Create Event
+        </button>
+    </div>
+</div>
+
+<!-- Stat Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-surface-container-low p-6 rounded-xl relative overflow-hidden group">
+        <div class="flex justify-between items-start mb-4">
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined">calendar_month</span>
+            </div>
+            <span class="text-tertiary flex items-center gap-1 text-sm font-bold bg-tertiary/10 px-2 py-1 rounded-lg">
+                <span class="material-symbols-outlined text-sm">trending_up</span> 12%
+            </span>
+        </div>
+        <p class="text-on-surface-variant font-medium text-sm mb-1">Upcoming Events</p>
+        <h3 class="text-4xl font-bold text-on-surface">123</h3>
+        <div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+            <span class="material-symbols-outlined text-8xl">calendar_month</span>
+        </div>
+    </div>
+    
+    <div class="bg-surface-container-low p-6 rounded-xl relative overflow-hidden group">
+        <div class="flex justify-between items-start mb-4">
+            <div class="w-12 h-12 bg-secondary-container/30 rounded-xl flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined">confirmation_number</span>
+            </div>
+            <span class="text-tertiary flex items-center gap-1 text-sm font-bold bg-tertiary/10 px-2 py-1 rounded-lg">
+                <span class="material-symbols-outlined text-sm">trending_up</span> 8.4%
+            </span>
+        </div>
+        <p class="text-on-surface-variant font-medium text-sm mb-1">Total Bookings</p>
+        <h3 class="text-4xl font-bold text-on-surface">1,235</h3>
+        <div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+            <span class="material-symbols-outlined text-8xl">confirmation_number</span>
+        </div>
+    </div>
+    
+    <div class="bg-surface-container-low p-6 rounded-xl relative overflow-hidden group border-b-2 border-primary-container">
+        <div class="flex justify-between items-start mb-4">
+            <div class="w-12 h-12 velvet-gradient rounded-xl flex items-center justify-center text-white">
+                <span class="material-symbols-outlined">payments</span>
+            </div>
+            <span class="text-error flex items-center gap-1 text-sm font-bold bg-error/10 px-2 py-1 rounded-lg">
+                <span class="material-symbols-outlined text-sm">trending_down</span> 2.1%
+            </span>
+        </div>
+        <p class="text-on-surface-variant font-medium text-sm mb-1">Tickets Sold</p>
+        <h3 class="text-4xl font-bold text-on-surface">575</h3>
+        <div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+            <span class="material-symbols-outlined text-8xl">payments</span>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Grid (simplified UI layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+    <div class="lg:col-span-2 glass-panel p-8 rounded-2xl border border-white/5">
+        <div class="flex justify-between items-center mb-8">
+            <h4 class="text-xl font-bold text-on-surface">Sales Revenue Overview</h4>
+        </div>
+        <div class="h-64 flex items-end justify-between gap-4 relative">
+            <div class="w-full text-center text-on-surface-variant text-sm mt-20">Analytics data will render here.</div>
+        </div>
+    </div>
+    
+    <div class="glass-panel p-8 rounded-2xl border border-white/5 flex flex-col items-center">
+        <h4 class="text-xl font-bold text-on-surface mb-8 w-full text-left">Ticket Breakdown</h4>
+        <div class="relative w-48 h-48 mb-8 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+                <circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#2a2a2a" stroke-width="3.5"></circle>
+                <circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#AD1457" stroke-dasharray="65 100" stroke-linecap="round" stroke-width="3.5"></circle>
+            </svg>
+            <div class="absolute text-center">
+                <span class="text-2xl font-black text-on-surface">575</span>
+            </div>
+        </div>
+        <div class="w-full space-y-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-primary-container"></div>
+                    <span class="text-sm font-medium">Standard</span>
+                </div>
+                <span class="text-sm font-bold">65%</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-primary"></div>
+                    <span class="text-sm font-medium">VIP</span>
+                </div>
+                <span class="text-sm font-bold">35%</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

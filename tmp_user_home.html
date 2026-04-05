@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#a7898f",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#00531d",
+                        "surface-container": "#201f1f",
+                        "primary-fixed": "#ffd9e1",
+                        "on-secondary": "#5c152f",
+                        "on-primary-container": "#ffc0cf",
+                        "secondary-fixed-dim": "#ffb1c5",
+                        "surface-variant": "#353534",
+                        "primary-fixed-dim": "#ffb1c5",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed": "#9df7a3",
+                        "secondary-container": "#7b2e48",
+                        "outline-variant": "#584046",
+                        "on-tertiary": "#003911",
+                        "on-secondary-container": "#ff9bb6",
+                        "background": "#131313",
+                        "surface-container-lowest": "#0e0e0e",
+                        "secondary-fixed": "#ffd9e1",
+                        "surface-container-high": "#2a2a2a",
+                        "error": "#ffb4ab",
+                        "on-primary": "#65002f",
+                        "on-secondary-fixed-variant": "#782c45",
+                        "inverse-primary": "#b41b5c",
+                        "on-tertiary-fixed": "#002107",
+                        "on-primary-fixed-variant": "#8f0045",
+                        "on-surface-variant": "#dfbec5",
+                        "on-tertiary-container": "#8ce593",
+                        "on-secondary-fixed": "#3f001a",
+                        "inverse-on-surface": "#313030",
+                        "tertiary": "#82da89",
+                        "primary-container": "#ad1457",
+                        "error-container": "#93000a",
+                        "surface-tint": "#ffb1c5",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#82da89",
+                        "on-primary-fixed": "#3f001a",
+                        "surface-bright": "#393939",
+                        "tertiary-container": "#006826",
+                        "on-surface": "#e5e2e1",
+                        "surface-dim": "#131313",
+                        "inverse-surface": "#e5e2e1",
+                        "primary": "#ffb1c5",
+                        "surface": "#131313",
+                        "secondary": "#ffb1c5",
+                        "on-background": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .velvet-gradient { background: linear-gradient(135deg, #AD1457 0%, #7B2E48 100%); }
+        .glass-panel { background-color: rgba(53, 53, 52, 0.7); backdrop-filter: blur(20px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/70 backdrop-blur-xl shadow-[0_40px_40px_-15px_rgba(63,0,26,0.06)]">
+<div class="flex justify-between items-center px-8 py-4 w-full max-w-full mx-auto">
+<div class="text-xl font-extrabold text-[#FFB1C5] tracking-tighter">VelvetPortal</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#FFB1C5] border-b-2 border-[#AD1457] pb-1 font-medium text-sm tracking-tight transition-all duration-300" href="#">Home</a>
+<a class="text-[#DFBEC5] hover:text-[#FFB1C5] hover:bg-white/5 font-medium text-sm tracking-tight transition-all duration-300 pb-1" href="#">Events</a>
+<a class="text-[#DFBEC5] hover:text-[#FFB1C5] hover:bg-white/5 font-medium text-sm tracking-tight transition-all duration-300 pb-1" href="#">My Events</a>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-sm w-64 focus:ring-1 focus:ring-primary outline-none text-on-surface" placeholder="Search experiences..." type="text"/>
+</div>
+<button class="text-[#DFBEC5] hover:text-[#FFB1C5] active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="User Profile" data-alt="professional portrait of a confident woman in a dark blazer against a minimalist charcoal background with soft side lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsa6M70QnhFCS0V-a8IiCB5pCtIUkedkWcirneoSFrIrq4ZRXNna_5YBjmCHhYHB25jnKX5c9yb41V5KVz7fUkWMhraI36C24sVV_dUB4FNO1K-7Yxc2yWWOb83rPNEmOazIoN8PbUrefuoFbXgIQ7MxfwcENR2Xfd5RqGSZ44VO7HIbxYCH_lXr1P2nHZvpQwoUkGpnw5Hua7DvUakBw3536xbRUWV0MX1_CoQ958Eq62NeYi6uFwz_g4BkrAA3irp1uFdrSqg-k"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative w-full h-[870px] px-8 py-12 flex flex-col justify-end">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover brightness-50" data-alt="ultra-premium lounge interior with deep red velvet armchairs, dim amber lighting, and a view of a city skyline at dusk through floor-to-ceiling windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2c7vn4GACNlG77rFBzW1chE7K3cYh9ZEZKgoHiDxo98eCkw4ZDVzh8jQbQPpfXnZEHAsUbbwD6-ppJ66XalaI7Y16Cv1RtPIp19Kwzzwgf5E7GFJEOVWT7i5cma4LmzFUmXdX-Q0gCSI0n28pMhNfIHMkVRtrpLsvIj_OBqf2oKoTCiDXs1Uw9LFdK3RqdclkA3OYocwfgZJWmfwKCLZtJV8v0xRSMiZHy-rgHvKuJHinZDKkP2j0-xBPFlEwo4ttEhYHVAsdYu0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-4xl">
+<div class="mb-4">
+<span class="bg-primary-container/20 text-primary px-3 py-1 rounded-full text-[0.6875rem] font-bold tracking-widest uppercase border border-primary/20">The Winter Collection</span>
+</div>
+<h1 class="text-5xl md:text-7xl font-extrabold text-on-surface tracking-tighter leading-[1.1] mb-6">
+                    Discover <br/> <span class="text-primary italic">Unforgettable</span> <br/> Experiences
+                </h1>
+<p class="text-on-surface-variant text-lg max-w-xl mb-10 leading-relaxed">
+                    Access an exclusive selection of private events, curated travels, and elite social gatherings designed for the discerning individual.
+                </p>
+<div class="flex gap-4">
+<button class="velvet-gradient px-8 py-4 rounded-xl text-on-surface font-bold text-sm tracking-tight active:scale-95 transition-transform">
+                        Explore Collection
+                    </button>
+<button class="bg-surface-container-highest px-8 py-4 rounded-xl text-primary font-bold text-sm tracking-tight active:scale-95 transition-transform">
+                        View Schedule
+                    </button>
+</div>
+</div>
+</section>
+<!-- Curated For You (Bento/Glass Cards) -->
+<section class="px-8 py-24 bg-surface-container-lowest">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+<div>
+<h2 class="text-3xl font-bold text-on-surface tracking-tight mb-2">Curated For You</h2>
+<p class="text-on-surface-variant font-medium">Personalized selections based on your interests.</p>
+</div>
+<button class="text-primary font-bold text-sm flex items-center gap-2 group">
+                    View All Selections <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 h-auto lg:h-[600px]">
+<!-- Large Featured Card -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-xl">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="a majestic opera house interior with ornate gold balconies and a massive crystal chandelier during a performance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAsAYGTXrzxGTiRxpEHJQ73qsZLillOQO3GlMe5iOb9CFtpSTRlKq21hCaIP2nxbp1WfE7vVR6mopM0EzPOGZNr5t0UQi10oyMzvAuLWqdujI7w-0GAjmM58AllcTY7SG2q5dTAUhHEEr43OjjiZd2lxq9Pn2lkLX84BM5D7y-mJjKNWW1mezp9Kw_WAcguzvhRMjSjfVFIrVXdiM7u9z49ZvmoVBj_JXNXF9GKrTUo40vCKepXFGEYguDc7LeAcAvhZ1U8vfiGiA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#131313] via-[#131313]/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<div class="glass-panel p-8 rounded-xl border border-white/5">
+<span class="text-primary text-[0.6875rem] font-bold tracking-widest uppercase mb-2 block">Arts &amp; Culture</span>
+<h3 class="text-2xl font-bold text-on-surface mb-3">Midnight at the Grand Opera</h3>
+<p class="text-on-surface-variant mb-6 max-w-md">Private box access and backstage champagne reception with the lead performers.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-high bg-zinc-800 flex items-center justify-center text-[10px] font-bold">+12</div>
+</div>
+<span class="text-xs text-on-surface-variant">Attending</span>
+</div>
+<button class="text-primary hover:underline text-sm font-bold">Secure Invitation</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Vertical Card Column -->
+<div class="md:col-span-4 flex flex-col gap-8">
+<div class="flex-1 group relative overflow-hidden rounded-xl bg-surface-container">
+<img class="w-full h-full object-cover brightness-75 group-hover:scale-105 transition-transform duration-500" data-alt="exclusive beach dinner setup with white linens and tropical flowers under a canopy of warm fairy lights at night" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhgjscN8FZAt0iCZL88FC9_ibT7Z06AR-ftToSC2801D9zfk1fjXV4bHlvN0poEY6MuXLStejZ9x7NKv7NnJT809lpXE3QidwY7pq9Ad0BMBqvWVU7_s2SiA1HKELbIDmvqK1nGuoXyOafLoEYMI3jzeJvwCiIp0ySTkBeY2_jWnFSVjO8iJCDkxbprWeTUB8HpYSR-WXgyKj6dSpMjFO0R95Mm19tniXDFLTbXhEVVhoGCEiBf63yWscH6w9YQbC--t9lnil3RiQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#131313]/80 to-transparent"></div>
+<div class="absolute bottom-0 p-6">
+<span class="text-tertiary text-[0.6875rem] font-bold tracking-widest uppercase mb-1 block">Culinary</span>
+<h4 class="text-lg font-bold text-on-surface">Secret Coastal Tasting</h4>
+<p class="text-on-surface-variant text-sm mt-1">A 7-course journey by the shore.</p>
+</div>
+</div>
+<div class="flex-1 group relative overflow-hidden rounded-xl bg-surface-container">
+<img class="w-full h-full object-cover brightness-75 group-hover:scale-105 transition-transform duration-500" data-alt="high-energy electronic music festival stage with vibrant pink and purple laser beams cutting through a dark crowd" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_wN27KrnPatrnz-l4F6OM1cow8Gh2o-XW_2wPwztj1akyejfCybVA920JaatBNQcfhGsIClya16_LxcYGybzHZjgp0BNw4tnOJc2RNVSx9fj-aMz8aoi_YedY1pCG37-9MKKjwbWEnfxx-hdproH9qn-9lYvRixiumBdGvoo7My5BKk-zsgdCwiEmJf9XYquZcVF_D8fLRRJacTLobACA1VB9JfLkONsSW1RwVRtmXYO6_xmVEShHgqAmHClkQt4b2IW3q_2Fryo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#131313]/80 to-transparent"></div>
+<div class="absolute bottom-0 p-6">
+<span class="text-primary text-[0.6875rem] font-bold tracking-widest uppercase mb-1 block">Social</span>
+<h4 class="text-lg font-bold text-on-surface">Neo-Noir Afterhours</h4>
+<p class="text-on-surface-variant text-sm mt-1">Underground beats in the heart of the city.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Editorial Section -->
+<section class="px-8 py-24 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div>
+<h2 class="text-4xl font-extrabold text-on-surface tracking-tighter mb-8 leading-tight">Elevate Your Lifestyle <br/> with VelvetPortal</h2>
+<div class="space-y-10">
+<div class="flex gap-6">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h5 class="text-lg font-bold mb-2">Priority Access</h5>
+<p class="text-on-surface-variant leading-relaxed">Skip the waitlists with direct access to members-only bookings and private pre-sales for world-class events.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="concierge">concierge</span>
+</div>
+<div>
+<h5 class="text-lg font-bold mb-2">Dedicated Concierge</h5>
+<p class="text-on-surface-variant leading-relaxed">Our team of experience architects is available 24/7 to tailor every detail of your journey to perfection.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square rounded-2xl overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="close-up of hands pouring premium red wine into a crystal glass in a luxurious, dark wood paneled wine cellar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-YgN8o0dRbMdME6ay-vi5Ilx4matgycNMbf5Q2pM4cGrf3pf6tEv1ZcyE13ocmkfZIydEd8kmkIsWElyeaR5QHx2IW1VE3gQOlwqQdrxBwZHfDzsuNGfKN3gE_c7d-ZU5m0SXtPlZNw2Hqe5dV5wZH86D66fD918ukF22-BUbbbDWLuBQblras6oTumXSq1X7YN0aXkBgLz0nw2vUjzFrIqKpZSRP-PVX-iu65hNDO_6F8j3_PYIzrrsOFTHlbAHvcwjQD8gHDic"/>
+</div>
+<div class="absolute -bottom-10 -left-10 glass-panel p-8 rounded-xl max-w-xs shadow-2xl border border-white/5 hidden xl:block">
+<p class="text-on-surface italic font-medium mb-4">"The exclusivity and attention to detail provided by VelvetPortal is unmatched. It has completely transformed how I experience my city."</p>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-primary/30"></div>
+<div>
+<p class="text-xs font-bold text-on-surface">JULIAN VANCE</p>
+<p class="text-[10px] text-on-surface-variant">Platinum Member</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Upcoming Experiences Slider -->
+<section class="pl-8 py-24 mb-24 overflow-hidden">
+<div class="flex items-center justify-between mb-12 pr-8">
+<h3 class="text-2xl font-bold tracking-tight">Upcoming This Week</h3>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-6 overflow-x-auto no-scrollbar pb-8">
+<!-- Event Card 1 -->
+<div class="min-w-[320px] bg-surface-container rounded-xl p-4 group">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="a minimalist luxury spa pool with smooth grey stone walls and soft vapor rising from the water under focused blue lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYmk2Zv4tPJsjjaEdqmlcVSXyXVYHPDYZ4Xfoi70oRGGJKwEUl4r_qXHZTPM5_NcDyhudo2rTqu1uNBEQKzCB_pMAvHwAsIitEIgr2aGoJ50smsG_BbyUBoGYwUcwUF-aazXDOM-cQYsbl1Y-JNpabwGi993Ya12cD_vozamrQhu5NoP2IbOYriy-S9V6ftbKMqGqJ5fnBnObzLwNKok1iL_7o5DH_HoUMu9nyKh0DpcPQfjskmhGuZhhKItLVApFkbKpiGaE6Fzw"/>
+<div class="absolute top-2 right-2 bg-background/60 backdrop-blur-md px-2 py-1 rounded-md text-[10px] font-bold text-primary border border-white/5">DEC 14</div>
+</div>
+<span class="text-on-surface-variant text-[10px] font-bold tracking-widest uppercase">Wellness</span>
+<h4 class="text-md font-bold mt-1">Twilight Zen Retreat</h4>
+<p class="text-on-surface-variant text-xs mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Sanctuary Spa, London
+                    </p>
+</div>
+<!-- Event Card 2 -->
+<div class="min-w-[320px] bg-surface-container rounded-xl p-4 group">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="two crystal wine glasses clinking together during a sunset dinner on a rooftop with warm ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1pGOnm-yy4AT4HzGbtdsqNP4jakh1kCZbcIb5_Eci3sPstYp5xJHZ_EP4UWbpLZWay-hlZtnsljD0W3dYbyIGwgM5LjSUvmjlZXNf4tlHhoqTZLHwwFFGvW_33XHBqcPKbntu9E4MESjGxgmR95asNZ8d8ASqBa_8Lv1HuuSeDBtrK9QK0dzxJTrf0ruei_7jrVIghBerX2BqgrwPwJvUCbYH-a3x_quFwARarSw2nDbss4A-gRoXwCyNgXqjsuPNgLQws-TgCx4"/>
+<div class="absolute top-2 right-2 bg-background/60 backdrop-blur-md px-2 py-1 rounded-md text-[10px] font-bold text-primary border border-white/5">DEC 16</div>
+</div>
+<span class="text-on-surface-variant text-[10px] font-bold tracking-widest uppercase">Gastronomy</span>
+<h4 class="text-md font-bold mt-1">Vintage Vineyard Gala</h4>
+<p class="text-on-surface-variant text-xs mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Estates of Loire
+                    </p>
+</div>
+<!-- Event Card 3 -->
+<div class="min-w-[320px] bg-surface-container rounded-xl p-4 group">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="close-up of a vintage black sports car polished and gleaming under industrial spotlight in a dark gallery space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWCxcIJOoGR6wEFmaT1NSskA6Pehkr-PWmlJBw5c9sT-I0M9nIHoO6GKifbE7i3Wv_DkBP1r9TsjK4qoJK0O_MVtN61UTYPQxm8YG-z27TGnNeKs-PE-hJdcfFJpTtjtSfI7q4py8ij_7tXhfv5TtF7Qy_93wvytKJljCc5CVLprX4mqj1BmtsnvOcSSaFusj3j-9Oro05rNRbjjC-99DSdUlsheOhlk6A5F-eOv9jiVgg4MEM9_65GMqJT7vRKay4ZvfrsrD1b4c"/>
+<div class="absolute top-2 right-2 bg-background/60 backdrop-blur-md px-2 py-1 rounded-md text-[10px] font-bold text-primary border border-white/5">DEC 19</div>
+</div>
+<span class="text-on-surface-variant text-[10px] font-bold tracking-widest uppercase">Automotive</span>
+<h4 class="text-md font-bold mt-1">Grand Touring Soirée</h4>
+<p class="text-on-surface-variant text-xs mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Private Gallery, Paris
+                    </p>
+</div>
+<!-- Event Card 4 -->
+<div class="min-w-[320px] bg-surface-container rounded-xl p-4 group">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="a grand conference hall with dark tiered seating and a glowing stage for a high-tech keynote presentation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBifuxzOzhV37pl2nACqsMmWCYlkRrUYm58P7a5zosr24p2Ftk9zjjdmltoQsEoDfinzMSd3afUpO-iUvd8EjZDYNOPBzBShUWHYVrCQd3z50iw8KfATUXg9KtMNVO4H4JTAHjly2R5ZBfzyEGjmIMSbjpgZbhOM7cF3SJf4HVdnJjfViX3HdJ-8od26PPHJs_lrFFoG0vlb6Jh3wunkka8S2iOEH4xg_hccQdQE1TAhVCshuRLkEf68tXFWVBpoerdjeRV9_mpVhg"/>
+<div class="absolute top-2 right-2 bg-background/60 backdrop-blur-md px-2 py-1 rounded-md text-[10px] font-bold text-primary border border-white/5">DEC 22</div>
+</div>
+<span class="text-on-surface-variant text-[10px] font-bold tracking-widest uppercase">Tech</span>
+<h4 class="text-md font-bold mt-1">Future Of AI Summit</h4>
+<p class="text-on-surface-variant text-xs mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Hub One, Berlin
+                    </p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/10 px-8 py-16">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1">
+<div class="text-xl font-extrabold text-[#FFB1C5] tracking-tighter mb-6">VelvetPortal</div>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">The world's premier gateway to exclusive lifestyle experiences and private social networks.</p>
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface hover:text-primary transition-colors cursor-pointer"><span class="material-symbols-outlined text-sm" data-icon="public">public</span></div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface hover:text-primary transition-colors cursor-pointer"><span class="material-symbols-outlined text-sm" data-icon="chat">chat</span></div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface hover:text-primary transition-colors cursor-pointer"><span class="material-symbols-outlined text-sm" data-icon="share">share</span></div>
+</div>
+</div>
+<div>
+<h6 class="font-bold mb-6 text-sm">Experience</h6>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Private Events</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Elite Travel</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Culinary Tours</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Arts &amp; Culture</a></li>
+</ul>
+</div>
+<div>
+<h6 class="font-bold mb-6 text-sm">Membership</h6>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Tiers &amp; Benefits</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Concierge Services</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Partner Network</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Refer A Member</a></li>
+</ul>
+</div>
+<div>
+<h6 class="font-bold mb-6 text-sm">Company</h6>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Our Story</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Media Relations</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-[10px] text-on-surface-variant font-medium tracking-wider uppercase">© 2024 VELVETPORTAL LUXURY GROUP. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-8 text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">
+<a class="hover:text-on-surface transition-colors" href="#">Privacy</a>
+<a class="hover:text-on-surface transition-colors" href="#">Terms</a>
+<a class="hover:text-on-surface transition-colors" href="#">Cookies</a>
+</div>
+</div>
+</footer>
+</body></html>

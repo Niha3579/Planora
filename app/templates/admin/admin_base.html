@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{% block title %}Planora Admin{% endblock %}</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet"/>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#201f1f",
+                        "outline-variant": "#584046",
+                        "secondary-fixed": "#ffd9e1",
+                        "surface": "#131313",
+                        "on-error": "#690005",
+                        "background": "#131313",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#002107",
+                        "tertiary-fixed-dim": "#82da89",
+                        "primary-fixed": "#ffd9e1",
+                        "on-surface-variant": "#dfbec5",
+                        "surface-tint": "#ffb1c5",
+                        "primary-fixed-dim": "#ffb1c5",
+                        "primary": "#ffb1c5",
+                        "on-tertiary-fixed-variant": "#00531d",
+                        "inverse-primary": "#b41b5c",
+                        "surface-bright": "#393939",
+                        "on-surface": "#e5e2e1",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#ffb1c5",
+                        "tertiary-container": "#006826",
+                        "surface-container-highest": "#353534",
+                        "on-tertiary-container": "#8ce593",
+                        "on-background": "#e5e2e1",
+                        "on-secondary": "#5c152f",
+                        "inverse-surface": "#e5e2e1",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container-high": "#2a2a2a",
+                        "outline": "#a7898f",
+                        "error-container": "#93000a",
+                        "secondary": "#ffb1c5",
+                        "primary-container": "#ad1457",
+                        "tertiary-fixed": "#9df7a3",
+                        "on-primary-container": "#ffc0cf",
+                        "on-primary-fixed-variant": "#8f0045",
+                        "on-primary-fixed": "#3f001a",
+                        "tertiary": "#82da89",
+                        "on-tertiary": "#003911",
+                        "surface-dim": "#131313",
+                        "surface-variant": "#353534",
+                        "secondary-container": "#7b2e48",
+                        "on-secondary-container": "#ff9bb6",
+                        "on-primary": "#65002f",
+                        "on-secondary-fixed-variant": "#782c45",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed": "#3f001a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-white">
+    <!-- SideNavBar -->
+    <aside class="w-72 h-screen fixed left-0 top-0 flex flex-col py-8 bg-[#F6F3F2] dark:bg-neutral-900 font-['Manrope'] antialiased tracking-tight">
+        <div class="px-8 mb-10 flex items-center gap-3">
+            <div class="w-10 h-10 velvet-gradient rounded-xl flex items-center justify-center text-white">
+                <span class="material-symbols-outlined">auto_awesome</span>
+            </div>
+            <div>
+                <a href="{{ url_for('user.index') }}" class="text-2xl font-bold text-[#860040] dark:text-[#AD1457] hover:opacity-80">Planora</a>
+                <p class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold">Editorial Admin</p>
+            </div>
+        </div>
+        
+        <nav class="flex-1 space-y-1">
+            <a class="bg-[#AD1457] text-white rounded-xl mx-4 my-1 px-4 py-3 flex items-center gap-3 transition-transform scale-95 active:scale-90" href="{{ url_for('admin.index') }}">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a class="text-neutral-600 dark:text-neutral-400 mx-4 my-1 px-4 py-3 rounded-xl flex items-center gap-3 hover:bg-[#AD1457]/10 transition-colors duration-300" href="#">
+                <span class="material-symbols-outlined">event_seat</span>
+                <span class="font-medium">Bookings</span>
+            </a>
+            <a class="text-neutral-600 dark:text-neutral-400 mx-4 my-1 px-4 py-3 rounded-xl flex items-center gap-3 hover:bg-[#AD1457]/10 transition-colors duration-300" href="#">
+                <span class="material-symbols-outlined">event</span>
+                <span class="font-medium">Events</span>
+            </a>
+            <a class="text-neutral-600 dark:text-neutral-400 mx-4 my-1 px-4 py-3 rounded-xl flex items-center gap-3 hover:bg-[#AD1457]/10 transition-colors duration-300" href="#">
+                <span class="material-symbols-outlined">group</span>
+                <span class="font-medium">Users</span>
+            </a>
+            <a class="text-neutral-600 dark:text-neutral-400 mx-4 my-1 px-4 py-3 rounded-xl flex items-center gap-3 hover:bg-[#AD1457]/10 transition-colors duration-300" href="#">
+                <span class="material-symbols-outlined">analytics</span>
+                <span class="font-medium">Predictions</span>
+            </a>
+        </nav>
+        
+        <div class="mt-auto px-4">
+            <a class="text-neutral-600 dark:text-neutral-400 px-4 py-3 rounded-xl flex items-center gap-3 hover:bg-error-container/10 transition-colors duration-300" href="#">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="font-medium">Sign Out</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- TopNavBar for Admin -->
+    <header class="fixed top-0 right-0 w-[calc(100%-18rem)] h-20 flex items-center justify-between px-10 z-40 bg-[#FCF9F8]/80 dark:bg-neutral-950/80 backdrop-blur-xl shrink-0 font-['Manrope'] text-sm font-medium border-b border-white/5">
+        <div class="flex items-center gap-4 flex-1">
+            <div class="relative w-full max-w-md group">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500">search</span>
+                <input class="w-full bg-surface-container-low border-none rounded-xl pl-11 pr-4 py-2 focus:ring-1 focus:ring-[#AD1457]/30 text-on-surface transition-all outline-none" placeholder="Search events, analytics, or users..." type="text"/>
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <button class="relative text-neutral-500 hover:text-[#860040] transition-all">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full border-2 border-surface"></span>
+            </button>
+            <div class="h-8 w-[1px] bg-outline-variant/20 mx-2"></div>
+            <div class="flex items-center gap-3">
+                <div class="text-right">
+                    <p class="text-on-surface font-semibold leading-none">Admin User</p>
+                    <p class="text-xs text-neutral-500">Superuser</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-surface-container-highest border border-primary/20 flex items-center justify-center font-bold text-primary">A</div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content Canvas -->
+    <main class="ml-72 pt-28 pb-12 px-10 min-h-screen">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

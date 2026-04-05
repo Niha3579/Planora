@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Log In - VelvetPortal{% endblock %}
+
+{% block content %}
+<div class="min-h-[calc(100vh-16rem)] flex items-center justify-center p-8">
+    <div class="glass-panel w-full max-w-md p-10 rounded-2xl border border-white/5 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/20 blur-[50px] -z-10 rounded-full"></div>
+        
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-extrabold tracking-tighter text-on-surface mb-2">Welcome Back</h2>
+            <p class="text-on-surface-variant text-sm">Enter your credentials to access your account.</p>
+        </div>
+        
+        <form action="#" method="POST" class="space-y-6">
+            <div>
+                <label for="email" class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Email Address</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-sm">mail</span>
+                    <input type="email" id="email" name="email" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl pl-10 pr-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none text-on-surface transition-all text-sm" placeholder="your@email.com" required>
+                </div>
+            </div>
+            
+            <div>
+                <label for="password" class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Password</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-sm">lock</span>
+                    <input type="password" id="password" name="password" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl pl-10 pr-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none text-on-surface transition-all text-sm" placeholder="••••••••" required>
+                </div>
+                <div class="text-right mt-2">
+                    <a href="#" class="text-xs font-bold text-primary hover:underline">Forgot password?</a>
+                </div>
+            </div>
+            
+            <button type="submit" class="w-full velvet-gradient text-white py-3 rounded-xl font-bold tracking-wide active:scale-95 transition-transform shadow-lg shadow-primary-container/20">
+                Sign In
+            </button>
+        </form>
+        
+        <div class="mt-8 text-center border-t border-white/5 pt-6">
+            <p class="text-sm text-on-surface-variant">Don't have an account? <a href="{{ url_for('auth.signup') }}" class="text-primary font-bold hover:underline">Apply for membership</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
