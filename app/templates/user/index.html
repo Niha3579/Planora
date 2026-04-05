@@ -41,49 +41,39 @@
             View All Selections <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
         </button>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 h-auto lg:h-[600px]">
-        <!-- Large Featured Card -->
-        <div class="md:col-span-8 group relative overflow-hidden rounded-xl">
-            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAsAYGTXrzxGTiRxpEHJQ73qsZLillOQO3GlMe5iOb9CFtpSTRlKq21hCaIP2nxbp1WfE7vVR6mopM0EzPOGZNr5t0UQi10oyMzvAuLWqdujI7w-0GAjmM58AllcTY7SG2q5dTAUhHEEr43OjjiZd2lxq9Pn2lkLX84BM5D7y-mJjKNWW1mezp9Kw_WAcguzvhRMjSjfVFIrVXdiM7u9z49ZvmoVBj_JXNXF9GKrTUo40vCKepXFGEYguDc7LeAcAvhZ1U8vfiGiA"/>
-            <div class="absolute inset-0 bg-gradient-to-t from-[#131313] via-[#131313]/20 to-transparent"></div>
-            <div class="absolute bottom-0 left-0 p-8 w-full">
-                <div class="glass-panel p-8 rounded-xl border border-white/5">
-                    <span class="text-primary text-[0.6875rem] font-bold tracking-widest uppercase mb-2 block">Arts &amp; Culture</span>
-                    <h3 class="text-2xl font-bold text-on-surface mb-3">Midnight at the Grand Opera</h3>
-                    <p class="text-on-surface-variant mb-6 max-w-md">Private box access and backstage champagne reception with the lead performers.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for event in events %}
+        <div class="group relative overflow-hidden rounded-xl h-[400px]">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="{{ event.image_url }}"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#131313] via-[#131313]/50 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 p-6 w-full">
+                <div class="glass-panel p-6 rounded-xl border border-white/5">
+                    <span class="text-primary text-[0.6875rem] font-bold tracking-widest uppercase mb-2 block">{{ event.category }}</span>
+                    <h3 class="text-2xl font-bold text-on-surface mb-2 tracking-tight">{{ event.title }}</h3>
+                    <p class="text-on-surface-variant text-sm mb-4 line-clamp-2">{{ event.description }}</p>
+                    
                     <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-4">
-                            <div class="flex -space-x-2">
-                                <div class="w-8 h-8 rounded-full border-2 border-surface-container-high bg-zinc-800 flex items-center justify-center text-[10px] font-bold">+12</div>
-                            </div>
-                            <span class="text-xs text-on-surface-variant">Attending</span>
+                        <div class="flex items-center gap-2 text-xs font-bold {% if event.current_capacity >= event.max_capacity %}text-error{% else %}text-tertiary{% endif %}">
+                            <span class="material-symbols-outlined text-sm">group</span>
+                            {{ event.current_capacity }} / {{ event.max_capacity }} Filled
                         </div>
-                        <button class="text-primary hover:underline text-sm font-bold">Secure Invitation</button>
+                        
+                        <form action="{{ url_for('user.book', event_id=event.id) }}" method="POST" class="m-0">
+                            <button type="submit" class="text-primary hover:underline text-sm font-bold flex items-center gap-1" {% if event.current_capacity >= event.max_capacity %}disabled{% endif %}>
+                                {% if event.current_capacity >= event.max_capacity %}Sold Out{% else %}Secure Invitation{% endif %}
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Vertical Card Column -->
-        <div class="md:col-span-4 flex flex-col gap-8">
-            <div class="flex-1 group relative overflow-hidden rounded-xl bg-surface-container">
-                <img class="w-full h-full object-cover brightness-75 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhgjscN8FZAt0iCZL88FC9_ibT7Z06AR-ftToSC2801D9zfk1fjXV4bHlvN0poEY6MuXLStejZ9x7NKv7NnJT809lpXE3QidwY7pq9Ad0BMBqvWVU7_s2SiA1HKELbIDmvqK1nGuoXyOafLoEYMI3jzeJvwCiIp0ySTkBeY2_jWnFSVjO8iJCDkxbprWeTUB8HpYSR-WXgyKj6dSpMjFO0R95Mm19tniXDFLTbXhEVVhoGCEiBf63yWscH6w9YQbC--t9lnil3RiQ"/>
-                <div class="absolute inset-0 bg-gradient-to-t from-[#131313]/80 to-transparent"></div>
-                <div class="absolute bottom-0 p-6">
-                    <span class="text-tertiary text-[0.6875rem] font-bold tracking-widest uppercase mb-1 block">Culinary</span>
-                    <h4 class="text-lg font-bold text-on-surface">Secret Coastal Tasting</h4>
-                    <p class="text-on-surface-variant text-sm mt-1">A 7-course journey by the shore.</p>
-                </div>
-            </div>
-            <div class="flex-1 group relative overflow-hidden rounded-xl bg-surface-container">
-                <img class="w-full h-full object-cover brightness-75 group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_wN27KrnPatrnz-l4F6OM1cow8Gh2o-XW_2wPwztj1akyejfCybVA920JaatBNQcfhGsIClya16_LxcYGybzHZjgp0BNw4tnOJc2RNVSx9fj-aMz8aoi_YedY1pCG37-9MKKjwbWEnfxx-hdproH9qn-9lYvRixiumBdGvoo7My5BKk-zsgdCwiEmJf9XYquZcVF_D8fLRRJacTLobACA1VB9JfLkONsSW1RwVRtmXYO6_xmVEShHgqAmHClkQt4b2IW3q_2Fryo"/>
-                <div class="absolute inset-0 bg-gradient-to-t from-[#131313]/80 to-transparent"></div>
-                <div class="absolute bottom-0 p-6">
-                    <span class="text-primary text-[0.6875rem] font-bold tracking-widest uppercase mb-1 block">Social</span>
-                    <h4 class="text-lg font-bold text-on-surface">Neo-Noir Afterhours</h4>
-                    <p class="text-on-surface-variant text-sm mt-1">Underground beats in the heart of the city.</p>
-                </div>
-            </div>
+        {% else %}
+        <div class="col-span-1 md:col-span-2 lg:col-span-3 text-center py-20 bg-surface-container rounded-xl border border-white/5">
+            <span class="material-symbols-outlined text-6xl text-outline-variant mb-4 opacity-50">event_busy</span>
+            <h3 class="text-2xl font-bold text-on-surface mb-2">No Events Scheduled</h3>
+            <p class="text-on-surface-variant max-w-md mx-auto">Check back regularly as our curations update matching your exclusive interests.</p>
         </div>
+        {% endfor %}
     </div>
 </section>
 {% endblock %}

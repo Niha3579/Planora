@@ -1,0 +1,49 @@
+{% extends "admin/admin_base.html" %}
+
+{% block title %}{% if event %}Edit Event{% else %}Create Event{% endif %} - Planora Admin{% endblock %}
+
+{% block content %}
+<div class="mb-10">
+    <h2 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">{% if event %}Edit{% else %}Create{% endif %} Event</h2>
+    <p class="text-on-surface-variant max-w-md">{% if event %}Modify the details of an existing event.{% else %}Set up a new premium experience.{% endif %}</p>
+</div>
+
+<div class="glass-panel p-8 rounded-2xl border border-white/5 max-w-3xl">
+    <form method="POST" action="{% if event %}{{ url_for('admin.edit_event', event_id=event.id) }}{% else %}{{ url_for('admin.create_event') }}{% endif %}" class="space-y-6">
+        <div>
+            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Title</label>
+            <input type="text" name="title" value="{{ event.title if event else '' }}" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none text-on-surface transition-all text-sm" required>
+        </div>
+        
+        <div>
+            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Description</label>
+            <textarea name="description" rows="4" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none text-on-surface transition-all text-sm" required>{{ event.description if event else '' }}</textarea>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Category</label>
+                <input type="text" name="category" value="{{ event.category if event else '' }}" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none text-on-surface transition-all text-sm" required>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Maximum Capacity</label>
+                <input type="number" name="capacity" value="{{ event.max_capacity if event else '' }}" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none text-on-surface transition-all text-sm" required>
+            </div>
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Image URL</label>
+            <input type="url" name="image_url" value="{{ event.image_url if event else '' }}" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary focus:border-primary outline-none text-on-surface transition-all text-sm" required>
+        </div>
+        
+        <div class="flex gap-4 pt-4">
+            <button type="submit" class="velvet-gradient text-white px-8 py-3 rounded-xl font-bold tracking-wide active:scale-95 transition-transform shadow-lg shadow-primary-container/20">
+                {% if event %}Save Changes{% else %}Create Event{% endif %}
+            </button>
+            <a href="{{ url_for('admin.index') }}" class="bg-surface-container-highest text-on-surface px-8 py-3 rounded-xl font-bold active:scale-95 transition-transform flex items-center justify-center hover:bg-surface-bright">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}
